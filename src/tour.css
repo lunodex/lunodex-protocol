@@ -1,0 +1,38 @@
+/* Guided walk overlay. */
+.tour-replay { position: fixed; left: 16px; bottom: 16px; z-index: 55; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c-lilac) 40%, transparent); background: color-mix(in srgb, var(--c-void) 75%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: var(--dim); transition: color .15s var(--std), border-color .15s var(--std); }
+.tour-replay:hover { color: var(--fg); border-color: color-mix(in srgb, var(--c-lilac) 60%, transparent); }
+html.is-touring { overflow: hidden; }
+html.is-touring .hero .orb { visibility: hidden; }
+.tour-layer { position: fixed; inset: 0; z-index: 90; animation: fadeIn .5s var(--std) both; }
+.tour-spot { position: fixed; left: 0; top: 0; overflow: hidden; pointer-events: none; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--c-lilac) 55%, transparent); box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--c-void) 62%, transparent), inset 0 0 60px color-mix(in srgb, var(--c-lilac) 12%, transparent), 0 0 40px color-mix(in srgb, var(--c-lilac) 18%, transparent); transition: width .5s cubic-bezier(.2, .8, .2, 1), height .5s cubic-bezier(.2, .8, .2, 1), opacity .4s; will-change: transform; }
+.tour-corner { position: absolute; width: 22px; height: 22px; border: 0 solid var(--c-lilac); }
+.tour-corner.tl { top: 6px; left: 6px; border-top-width: 2px; border-left-width: 2px; }
+.tour-corner.tr { top: 6px; right: 6px; border-top-width: 2px; border-right-width: 2px; }
+.tour-corner.bl { bottom: 6px; left: 6px; border-bottom-width: 2px; border-left-width: 2px; }
+.tour-corner.br { bottom: 6px; right: 6px; border-bottom-width: 2px; border-right-width: 2px; }
+.tour-scan { position: absolute; left: 0; right: 0; top: 0; height: 120px; opacity: 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c-lilac) 16%, transparent) 70%, color-mix(in srgb, var(--c-lilac) 70%, transparent) 99%, transparent); animation: tour-scan 1.6s cubic-bezier(.5, 0, .3, 1) .15s 1 both; }
+.tour-orb { position: fixed; bottom: 104px; width: 152px; pointer-events: none; }
+.tour-orb.right { right: 32px; }
+.tour-orb.left { left: 32px; }
+.tour-orb.is-intro { width: clamp(16rem, 28vw, 25rem); bottom: clamp(8rem, 22vh, 15rem); right: clamp(2rem, 9vw, 12rem); }
+.tour-halo { position: absolute; inset: 10%; border-radius: 999px; background: radial-gradient(circle, color-mix(in srgb, var(--c-lilac) 28%, transparent), transparent 70%); }
+.orb-holo { scale: 1.2; }
+.tour-controls { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.tour-title { padding: 6px 12px; border-radius: 9.6px; border: 1px solid var(--border); background: color-mix(in srgb, var(--c-void) 85%, transparent); font-size: 12px; }
+.tour-skip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 13px; background: color-mix(in srgb, var(--c-void) 85%, transparent); }
+.tour-skip:hover { border-color: color-mix(in srgb, var(--c-lilac) 60%, transparent); }
+.tour-skip kbd { padding: 0 5px; border-radius: 4px; border-color: var(--border); font-size: 10px; opacity: .65; }
+@keyframes tour-scan { 0% { transform: translateY(-120px); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(100vh); opacity: 0; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 767px) {
+  .tour-orb, .tour-orb.is-intro { width: 72px; bottom: auto; top: 12px; }
+  .tour-orb.left, .tour-orb.right, .tour-orb.is-intro { left: auto; right: 12px; }
+  .tour-orb .voice, .tour-skip kbd { display: none; }
+  .tour-spot { box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--c-void) 45%, transparent); }
+  .foot { padding-bottom: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-layer, .tour-scan { animation: none !important; }
+  .tour-spot { transition: none; }
+  .tour-scan { display: none; }
+}

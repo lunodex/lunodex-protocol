@@ -1,0 +1,28 @@
+/*
+  Palette. The only file in the project that holds colour literals.
+  Every value is sampled from a supplied asset (dominant-pixel buckets).
+    full   = brand/LOGO LUNO PNG.png    (IHDR colourtype 6, fully opaque)
+    cut    = brand/LOGO LUNO PNG...png  (IHDR colourtype 6, 76.02% alpha 0, transparent RGB pure black)
+    slide  = reference/LUNO 1.jpg.jpeg
+    cover  = reference/SAMPUL LUNO JPG.jpg.jpeg
+*/
+:root {
+  --c-void: #010C1D;        /* full: dark bucket, 3.94% */
+  --c-bg: #00122C;          /* full: top dominant, 19.03% */
+  --c-surface: #001432;     /* full: 10.53% */
+  --c-raise: #05154B;       /* full: 2.10% */
+  --c-line: #0A1653;        /* full: 1.31% */
+  --c-grid: #012C55;        /* full: grid-line column samples */
+  --c-indigo: #271C85;      /* full: top vivid bucket, 5.46% */
+  --c-violet: #4222BD;      /* cover: lower glow */
+  --c-lilac: #9886FD;       /* cover: violet letter highlights */
+  --c-electric: #0367FB;    /* slide: vivid bucket, 5.04% */
+  --c-azure: #0298E7;       /* cut: vivid bucket, 4.57% */
+  --c-accent: #04C8F7;      /* cut: vivid bucket, 4.63% */
+  --c-headline: #0BC2FD;    /* slide: headline lettering */
+  --c-ice: #73E3FF;         /* slide: horizon line */
+  --c-frost: #CCFCFC;       /* cut: 97th-99th luminance percentile */
+  --c-white: #FBFDFD;       /* cut: top 0.5% luminance */
+  --c-text: #E3EAF4;        /* slide: body lettering */
+  --color-accent: var(--c-accent);
+}
